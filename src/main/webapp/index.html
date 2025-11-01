@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodify - Kannada Mood Based Songs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      transition: background 0.5s;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+    .mood-buttons button {
+      font-size: 2em;
+      margin: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .mood-buttons button:hover {
+      transform: scale(1.3);
+    }
+    .output {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 400px;
+    }
+    a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎧 Moodify - Feel the Kannada Vibe</h1>
+  <p>Select your current mood 👇</p>
+
+  <div class="mood-buttons">
+    <button onclick="setMood('happy')">😊</button>
+    <button onclick="setMood('sad')">😔</button>
+    <button onclick="setMood('motivated')">💪</button>
+    <button onclick="setMood('stressed')">😫</button>
+    <button onclick="setMood('romantic')">❤️</button>
+  </div>
+
+  <div class="output" id="output">
+    <h2>Your mood insights will appear here 🎵</h2>
+  </div>
+
+  <script>
+    const moods = {
+      happy: {
+        quote: "Keep smiling, happiness suits you! 🌞",
+        music: "https://www.youtube.com/results?search_query=%22Belageddu%22+%E2%80%93+Kirik+Party", // "Belageddu" – Kirik Party
+        color: "linear-gradient(120deg, #f6d365, #fda085)"
+      },
+      sad: {
+        quote: "Even the darkest night will end and the sun will rise 🌧️",
+        music: "https://www.youtube.com/watch?v=sIOe8n5P7vs&list=RDsIOe8n5P7vs&start_radio=1", // "Nee Nanage Sigadare" – Bhajarangi 2
+        color: "linear-gradient(120deg, #667db6, #0082c8, #0082c8, #667db6)"
+      },
+      motivated: {
+        quote: "Keep pushing forward — your time will come ⚡",
+        music: "https://www.youtube.com/watch?v=u9lzZXlzvO4&list=RDu9lzZXlzvO4&start_radio=1", // "Open The Bottle" 
+        color: "linear-gradient(120deg, #00b09b, #96c93d)"
+      },
+      stressed: {
+        quote: "Take a deep breath and let the music calm your soul 🌿",
+        music: "https://www.youtube.com/watch?v=8iCcyOekVpc&list=RD8iCcyOekVpc&start_radio=1", // "Ondu Malebillu" – Chakravarthy
+        color: "linear-gradient(120deg, #a8edea, #fed6e3)"
+      },
+      romantic: {
+        quote: "Love is the music of the heart ❤️",
+        music: "https://www.youtube.com/watch?v=chLTOMbgLO0&list=RDchLTOMbgLO0&start_radio=1", // "Yenammi Yenammi" – Ayogya
+        color: "linear-gradient(120deg, #ff9a9e, #fecfef)"
+      }
+    };
+
+    function setMood(type) {
+      const mood = moods[type];
+      document.body.style.background = mood.color;
+      document.getElementById("output").innerHTML = `
+        <h2>${mood.quote}</h2>
+        <p>🎵 Suggested Kannada Song: <a href="${mood.music}" target="_blank">Play on YouTube</a></p>
+      `;
+    }
+  </script>
+</body>
+</html>
